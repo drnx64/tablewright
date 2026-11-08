@@ -2,6 +2,14 @@
 
 ---
 
+## [ v0.0.5 ]
+
+**⬩ whats new**
+
+- add tests, smoke test and single-file build
+
+---
+
 ## [ v0.0.4 ]
 
 **⬩ whats new**
