@@ -2,6 +2,14 @@
 
 ---
 
+## [ v0.0.4 ]
+
+**⬩ whats new**
+
+- add views, input handling, styles and the page shell
+
+---
+
 ## [ v0.0.3 ]
 
 **⬩ whats new**

@@ -1,0 +1,59 @@
+<!doctype html>
+<!-- Serve over HTTP, for example: python3 -m http.server (ES modules do not load from file://) -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tablewright</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/grid.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="top-bar" id="topBar">
+    <button class="button square" id="sidebarToggle" type="button" aria-label="Toggle sidebar" title="Toggle sidebar"><span data-icon="sidebar"></span></button>
+    <span class="wordmark">Tablewright</span>
+    <button class="button" id="openFileButton" type="button"><span data-icon="open"></span>Open file</button>
+    <button class="button" id="newDatabaseButton" type="button" aria-label="New database" title="New database"><span data-icon="plus"></span><span class="label">New database</span></button>
+    <button class="button" id="downloadButton" type="button" disabled><span data-icon="download"></span>Download database</button>
+    <button class="button" id="autosaveButton" type="button" aria-pressed="true" aria-label="Toggle autosave" title="Toggle autosave"><span data-icon="save"></span><span class="label">Autosave</span></button>
+    <span class="unsaved-indicator" id="unsavedIndicator" hidden><i class="unsaved-dot"></i>Unsaved changes</span>
+    <span class="spacer"></span>
+    <span class="status-text" id="statusText"></span>
+    <button class="button square" id="densityButton" type="button" aria-label="Toggle compact rows" title="Toggle compact rows"><span data-icon="rows"></span></button>
+    <button class="button square" id="helpButton" type="button" aria-label="Keyboard shortcuts" title="Keyboard shortcuts"><span data-icon="help"></span></button>
+    <button class="button square" id="themeButton" type="button"></button>
+  </header>
+  <div class="narrow-warning" id="narrowWarning" role="note" hidden>
+    <span data-icon="alert"></span>
+    <span class="warning-text">Tablewright works best on screens at least 768 px wide. On this screen, wide tables and cell editing are hard to use, so open it on a tablet, laptop or desktop for the best experience.</span>
+    <button class="button" id="dismissWarningButton" type="button">Dismiss</button>
+  </div>
+  <div class="app-layout" id="appLayout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-filter-area"><input class="text-input" id="sidebarFilter" type="search" placeholder="Filter tables" aria-label="Filter tables" disabled></div>
+      <div class="sidebar-actions">
+        <button class="button" id="importCsvButton" type="button" disabled><span data-icon="upload"></span>Import CSV</button>
+        <button class="button" id="databaseInfoButton" type="button" disabled><span data-icon="database"></span>Info</button>
+      </div>
+      <div class="sidebar-list" id="sidebarList"></div>
+    </aside>
+    <main class="main-area">
+      <div class="tab-bar" id="tabBar" role="tablist" aria-label="Open tabs"></div>
+      <section class="panel" id="panel"></section>
+    </main>
+  </div>
+  <footer class="footer-bar">
+    <span>Tablewright 2.0.0 · Runs in your browser, nothing is uploaded</span>
+    <span id="signature"></span>
+  </footer>
+  <div id="toasts" aria-live="polite"></div>
+  <input type="file" id="databaseFileInput" hidden accept=".db,.sqlite,.sqlite3,.db3,application/vnd.sqlite3,application/x-sqlite3">
+  <input type="file" id="csvFileInput" hidden accept=".csv,text/csv">
+</body>
+</html>
