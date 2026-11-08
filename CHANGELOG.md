@@ -2,6 +2,14 @@
 
 ---
 
+## [ v0.0.2 ]
+
+**⬩ whats new**
+
+- add state, storage and ui building blocks
+
+---
+
 ## [ v0.0.1d ]
 
 **⬩ test**
