@@ -10,6 +10,7 @@ export function renderTabBar() {
   tabBar.replaceChildren();
   if (!hasOpenDatabase()) return;
   tabBar.append(createTab(SQL_TAB_ID, 'SQL', 'terminal', false), ...appState.tableTabs.map((tab) => createTab(tab.id, tab.tableName, 'table', true)));
+  tabBar.querySelector('.tab.active')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
 
 function createTab(tabId, label, iconName, isClosable) {

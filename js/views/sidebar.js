@@ -5,6 +5,7 @@ import { openTableTab } from '../state/tabs.js';
 import { createElement, selectElement } from '../ui/dom.js';
 import { formatCount } from '../ui/formatting.js';
 import { createIcon } from '../ui/icons.js';
+import { collapseSidebarOnCompactScreens } from './appearance.js';
 import { openDatabaseInfoDialog } from './databaseInfoDialog.js';
 import { showObjectMenu } from './objectContextMenus.js';
 
@@ -46,7 +47,7 @@ function createObjectButton(object, type) {
   return createElement('button', {
     class: 'sidebar-item', type: 'button', 'aria-current': String(appState.activeTabId === object.name),
     oncontextmenu: (event) => showObjectMenu(event, object.name),
-    onclick: () => { openTableTab(object.name); requestRender(); },
+    onclick: () => { openTableTab(object.name); requestRender(); collapseSidebarOnCompactScreens(); },
   },
   createIcon(type === 'table' ? 'table' : 'eye'),
   createElement('span', { class: 'item-name', title: object.name }, object.name),

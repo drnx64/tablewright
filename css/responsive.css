@@ -1,0 +1,89 @@
+/* Loaded last so every breakpoint can override the base layout. */
+
+html, body { height: 100%; height: 100dvh; }
+:root { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+button, a, input, select, .data-grid { touch-action: manipulation; }
+.sidebar-backdrop { display: none; }
+
+@media (hover: none) {
+  .data-grid tbody tr:hover td { background: var(--surface); }
+  .data-grid tbody tr[aria-selected="true"] td { background: var(--selected); }
+}
+
+/* Touch screens: larger targets, 16px inputs so iOS does not zoom, and no text-selection callouts on rows. */
+@media (pointer: coarse) {
+  :root { --control-height: 40px; --row-height: 44px; }
+  body.compact { --row-height: 36px; }
+  .text-input, .select-input, .sql-editor { font-size: 16px; }
+  .resize-handle { width: 20px; }
+  .data-grid td, .sidebar-item, .tab { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+  .data-grid, .tab-bar, .sidebar-list, .sql-results, .row-details { -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+  .cell-editor .text-input, .cell-editor .button, .filter-controls .text-input, .filter-controls .select-input { height: 32px; }
+  .filter-row th { top: var(--row-height); }
+}
+
+/* Large desktops get wider side panels. */
+@media (min-width: 1400px) {
+  .sidebar { width: 256px; }
+  .row-details { width: 360px; }
+}
+
+/* Tablets and small laptops: the sidebar becomes a drawer over the content. */
+@media (max-width: 1100px) {
+  .collapses-early .label { display: none; }
+  .top-bar .button.collapses-early { padding: 0; width: var(--control-height); justify-content: center; }
+}
+
+@media (max-width: 1000px) {
+  .sidebar { position: absolute; top: 0; bottom: 0; left: 0; z-index: 20; width: min(300px, 86vw); box-shadow: var(--popover-shadow); }
+  .app-layout:not(.collapsed) .sidebar-backdrop { display: block; position: absolute; inset: 0; z-index: 15; background: var(--overlay); }
+  .row-details { width: 280px; }
+}
+
+@media (max-width: 900px) {
+  .collapses-late .label, .unsaved-indicator .label { display: none; }
+  .top-bar .button.collapses-late { padding: 0; width: var(--control-height); justify-content: center; }
+}
+
+/* Phones: scrolling toolbars, icon-only buttons, bottom sheets and full-width dialogs. */
+@media (max-width: 767px) {
+  .top-bar { gap: var(--space-1); padding: 0 var(--space-2); overflow-x: auto; scrollbar-width: none; }
+  .top-bar > * { flex: none; }
+  .top-bar .status-text { display: none; }
+  .wordmark { margin: 0 var(--space-1); font-size: 15px; }
+  .button.narrow-only { display: inline-flex; }
+
+  .panel-column > .toolbar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .panel-column > .toolbar > * { flex: none; }
+  .panel-column > .toolbar .button-label { display: none; }
+  .panel-column > .toolbar .button:has(.button-label) { padding: 0; width: var(--control-height); justify-content: center; }
+  .panel-column > .toolbar.footer { flex-wrap: wrap; }
+  .toolbar.footer .muted-text { display: none; }
+  .search-input { width: 160px; }
+
+  .popover-panel { position: fixed; left: var(--space-2); right: var(--space-2); top: auto; bottom: calc(var(--space-2) + env(safe-area-inset-bottom, 0px)); max-height: 50dvh; z-index: 40; }
+  .row-details {
+    position: fixed; left: 0; right: 0; bottom: 0; width: auto; max-height: 60dvh; z-index: 30;
+    border-left: 0; border-top: 1px solid var(--border); border-radius: var(--radius-large) var(--radius-large) 0 0;
+    box-shadow: var(--popover-shadow); padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .dialog-panel { width: calc(100% - 16px); max-height: 92dvh; }
+  .dialog-body { max-height: 65dvh; }
+  .form-field { grid-template-columns: 1fr; }
+  .form-field .spanning { grid-column: 1; }
+  .context-menu { max-width: calc(100vw - 16px); }
+
+  .sql-view { padding: var(--space-2); gap: var(--space-2); }
+  .sql-editor { height: 120px; }
+  .structure-view { padding: var(--space-2); }
+  .drop-zone { padding: var(--space-4); }
+  #toasts { left: var(--space-2); right: var(--space-2); width: auto; }
+}
+
+/* Landscape phones are short, so give the content area back its height. */
+@media (max-height: 500px) {
+  .sql-editor { height: 25dvh; min-height: 64px; }
+  .dialog-body { max-height: 50dvh; }
+  .row-details { max-height: 70dvh; }
+}

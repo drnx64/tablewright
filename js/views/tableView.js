@@ -8,6 +8,7 @@ import { nextSortState } from '../state/sorting.js';
 import { loadTableColumns } from '../state/tableSchema.js';
 import { createDebouncedFunction } from '../ui/debounce.js';
 import { createElement } from '../ui/dom.js';
+import { isCoarsePointer, isNarrowScreen } from '../ui/screen.js';
 import { CellEditingController } from './cellEditingController.js';
 import { renderCellValue } from './cellRenderer.js';
 import { ColumnLayout, DATA_GRID_ID } from './columnLayout.js';
@@ -49,6 +50,7 @@ class TableView {
   headerRow = createElement('tr', { class: 'header-row' });
   tableBody = createElement('tbody');
   emptyState = createElement('div', { class: 'empty-state' });
+  lastTappedCell = null;
 
   constructor(tab, tableObject) {
     this.tab = tab;
@@ -138,6 +140,7 @@ class TableView {
       deleteRow: () => this.rowActions.deleteSelectedRowAsync(),
       search: (searchText) => this.updateSearch(searchText),
       exportTable: (format) => exportTable(this.tab, format),
+      showDetails: () => this.showDetails(),
       queryTable: () => showTableQuery(this.tab.tableName),
       refresh: () => this.refreshRows(),
     };
@@ -170,7 +173,7 @@ class TableView {
     this.allowFirstCellFocus();
     this.paintEmptyState();
     this.pagination.update();
-    this.toolbar.setRowActionsEnabled(false);
+    this.toolbar.setSelectionState({ hasSelection: false, canEditRow: false });
     this.detailsPanel.hide();
   }
 
@@ -222,14 +225,14 @@ class TableView {
     this.tableBody.querySelector('tr[aria-selected="true"]')?.removeAttribute('aria-selected');
     this.tableBody.children[rowIndex].setAttribute('aria-selected', 'true');
     this.tab.selectedRowIndex = rowIndex;
-    this.toolbar.setRowActionsEnabled(!this.tableObject.isReadOnly);
-    this.showDetails();
+    this.toolbar.setSelectionState({ hasSelection: true, canEditRow: !this.tableObject.isReadOnly });
+    if (!isNarrowScreen() || this.detailsPanel.isVisible()) this.showDetails();
   }
 
   clearSelection() {
     this.tableBody.querySelector('tr[aria-selected="true"]')?.removeAttribute('aria-selected');
     this.tab.selectedRowIndex = null;
-    this.toolbar.setRowActionsEnabled(false);
+    this.toolbar.setSelectionState({ hasSelection: false, canEditRow: false });
     this.detailsPanel.hide();
   }
 
@@ -241,7 +244,11 @@ class TableView {
 
   handleBodyClick(event) {
     const cellElement = event.target.closest('td');
-    if (cellElement) this.focusCell(cellElement);
+    if (!cellElement) return;
+    const isSecondTapOnCell = isCoarsePointer() && cellElement === this.lastTappedCell;
+    this.lastTappedCell = cellElement;
+    this.focusCell(cellElement);
+    if (isSecondTapOnCell) this.cellEditing.beginEditing(cellElement);
   }
 
   handleBodyDoubleClick(event) {

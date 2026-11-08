@@ -21,6 +21,7 @@ function buildCellMenuItems({ view, rowIndex, columnIndex, cellElement }) {
     column && { label: 'Copy value', iconName: 'copy', onSelect: () => copyTextAsync(value === null ? 'NULL' : String(toPlainValue(value))) },
     { label: 'Copy row as JSON', iconName: 'copy', onSelect: () => copyTextAsync(rowToJson(columns, rowValues)) },
     { label: 'Copy row as INSERT', iconName: 'copy', onSelect: () => copyTextAsync(rowToInsertStatement(tab.tableName, columns, rowValues)) },
+    { label: 'Show row details', iconName: 'info', onSelect: () => view.showDetails() },
     MENU_SEPARATOR,
     column && { label: 'Filter by this value', iconName: 'filter', isDisabled: value === null || value instanceof Uint8Array, onSelect: () => view.applyColumnFilter(columnIndex, { operator: FILTER_OPERATORS.EQUALS, value: String(value) }) },
     column && { label: 'Filter to NULL values', iconName: 'filter', onSelect: () => view.applyColumnFilter(columnIndex, { operator: FILTER_OPERATORS.IS_NULL, value: '' }) },

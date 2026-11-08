@@ -3,7 +3,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const OUTPUT_DIRECTORY = 'dist';
 const OUTPUT_FILE = `${OUTPUT_DIRECTORY}/tablewright.html`;
-const STYLESHEET_PATHS = ['css/tokens.css', 'css/base.css', 'css/components.css', 'css/grid.css'];
+const STYLESHEET_PATHS = ['css/tokens.css', 'css/base.css', 'css/components.css', 'css/grid.css', 'css/responsive.css'];
 
 await buildSingleFile();
 
