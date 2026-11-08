@@ -64,3 +64,7 @@ function buildSearchConditions(columns, searchText) {
   const columnMatches = columns.map((column) => `CAST(${quoteIdentifier(column.name)} AS TEXT) LIKE ? ${LIKE_ESCAPE_CLAUSE}`);
   return [{ sql: `(${columnMatches.join(' OR ')})`, parameters: columns.map(() => searchPattern) }];
 }
+
+export function buildRowByIdQuery(tableName) {
+  return `SELECT rowid AS ${ROW_ID_ALIAS}, * FROM ${quoteIdentifier(tableName)} WHERE rowid = ?`;
+}
