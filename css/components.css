@@ -20,6 +20,7 @@
 .button.primary:active:not(:disabled) { background: #3730a3; }
 .button.destructive { background: var(--danger); border-color: var(--danger); color: var(--on-accent); }
 .button[aria-pressed="true"] { background: var(--border); font-weight: 600; }
+.button.narrow-only { display: none; }
 .segmented { display: inline-flex; gap: var(--space-1); }
 
 .text-input, .select-input {

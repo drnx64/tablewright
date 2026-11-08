@@ -4,6 +4,7 @@ import { DISCORD_PROFILE_URL } from './constants.js';
 import { wireDragAndDrop } from './input/dragAndDrop.js';
 import { wireFileInputs, wireGlobalGuards } from './input/globalGuards.js';
 import { wireKeyboardShortcuts } from './input/keyboardShortcuts.js';
+import { wireLongPressContextMenu } from './input/longPressMenu.js';
 import { wireResponsiveLayout } from './input/responsiveLayout.js';
 import { registerRenderer, requestRender, RENDER_SCOPES } from './state/renderBus.js';
 import { wireContextMenuDismissal } from './ui/contextMenu.js';
@@ -44,6 +45,7 @@ function wireInteractions() {
   wireFileInputs();
   wireKeyboardShortcuts();
   wireDragAndDrop();
+  wireLongPressContextMenu();
   wireResponsiveLayout();
   wireGlobalGuards();
   wireContextMenuDismissal();

@@ -1,6 +1,7 @@
 import { STORAGE_KEYS } from '../constants.js';
 import { readPreference, writePreference } from '../storage/preferences.js';
 import { selectElement } from '../ui/dom.js';
+import { isCompactScreen } from '../ui/screen.js';
 import { createIcon } from '../ui/icons.js';
 
 const THEMES = Object.freeze({ DARK: 'dark', LIGHT: 'light' });
@@ -27,6 +28,10 @@ export function toggleSidebar() {
 
 export function setSidebarCollapsed(isCollapsed) {
   selectElement('#appLayout').classList.toggle('collapsed', isCollapsed);
+}
+
+export function collapseSidebarOnCompactScreens() {
+  if (isCompactScreen()) setSidebarCollapsed(true);
 }
 
 function applyTheme(theme) {

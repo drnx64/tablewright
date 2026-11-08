@@ -7,6 +7,7 @@ import { requestRender } from '../state/renderBus.js';
 import { closeAllTableTabs, closeOtherTabs, closeTableTab, findTableTab, openTableTab } from '../state/tabs.js';
 import { copyTextAsync } from '../ui/clipboard.js';
 import { MENU_SEPARATOR, showContextMenu } from '../ui/contextMenu.js';
+import { collapseSidebarOnCompactScreens } from './appearance.js';
 
 export function showObjectMenu(event, objectName) {
   const object = findObjectByName(objectName);
@@ -46,4 +47,5 @@ function openObject(objectName, viewMode = VIEW_MODES.DATA) {
   openTableTab(objectName);
   findTableTab(objectName).viewMode = viewMode;
   requestRender();
+  collapseSidebarOnCompactScreens();
 }

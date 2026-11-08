@@ -1,5 +1,6 @@
 import { NARROW_SCREEN_MAX_WIDTH_PX, SIDEBAR_COLLAPSE_MAX_WIDTH_PX } from '../constants.js';
 import { selectElement } from '../ui/dom.js';
+import { isCompactScreen, isNarrowScreen } from '../ui/screen.js';
 import { setSidebarCollapsed } from '../views/appearance.js';
 
 export function wireResponsiveLayout() {
@@ -7,8 +8,10 @@ export function wireResponsiveLayout() {
   const compactScreen = window.matchMedia(`(max-width:${SIDEBAR_COLLAPSE_MAX_WIDTH_PX}px)`);
   let hasDismissedWarning = false;
 
-  const showWarningWhenNarrow = () => { selectElement('#narrowWarning').hidden = !narrowScreen.matches || hasDismissedWarning; };
-  const collapseSidebarWhenCompact = () => setSidebarCollapsed(compactScreen.matches);
+  const showWarningWhenNarrow = () => { selectElement('#narrowWarning').hidden = !isNarrowScreen() || hasDismissedWarning; };
+  const collapseSidebarWhenCompact = () => setSidebarCollapsed(isCompactScreen());
+
+  selectElement('#sidebarBackdrop').addEventListener('click', () => setSidebarCollapsed(true));
 
   selectElement('#dismissWarningButton').addEventListener('click', () => {
     hasDismissedWarning = true;

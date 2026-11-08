@@ -16,6 +16,9 @@ export function createRowDetailsPanel({ onClose }) {
       element.hidden = true;
       element.replaceChildren();
     },
+    isVisible() {
+      return !element.hidden;
+    },
   };
 }
 

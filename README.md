@@ -42,10 +42,18 @@ A client-side SQLite database viewer and editor. Open a `.db` or `.sqlite` file,
 **Import and export**
 - Import a CSV as a new table, export a table as CSV or JSON, export everything as SQL
 
+**Phones, tablets and desktops**
+- Touch screens get 40 px controls and 44 px rows, 16 px inputs so iOS does not zoom, and no sticky hover states
+- Under 1000 px the sidebar is a drawer with a backdrop that closes when you pick a table
+- Under 768 px toolbars scroll sideways with icon-only buttons, panels and menus become bottom sheets, and row details open from a Details button
+- Long-press opens the same context menus as right-click, and tapping a selected cell a second time edits it
+- Dynamic viewport height, notch and keyboard-aware layout, a short-screen layout for landscape phones
+- Wide desktops get a wider sidebar and details panel
+
 **Interface**
 - Command palette (`Ctrl/Cmd+K`), keyboard shortcut list (`Ctrl/Cmd+/`)
 - Light and dark themes following the system, Inter typeface in four weights
-- Warning banner on screens narrower than 768 px
+- Banner on screens narrower than 768 px suggesting landscape or a larger screen
 
 ## Run it
 

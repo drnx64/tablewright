@@ -14,11 +14,14 @@ export function createViewModeToggle(tab, onChange) {
 export function createTableToolbar({ tab, tableObject, columns, columnLayout, actions }) {
   const duplicateButton = createButton({ label: 'Duplicate row', iconName: 'copy', isDisabled: true, onClick: actions.duplicateRow });
   const deleteButton = createButton({ label: 'Delete row', iconName: 'trash', isDisabled: true, onClick: actions.deleteRow });
+  const detailsButton = createButton({ label: 'Details', iconName: 'info', isDisabled: true, onClick: actions.showDetails });
+  detailsButton.classList.add('narrow-only');
   const element = createElement('div', { class: 'toolbar' },
     createViewModeToggle(tab, actions.changeViewMode),
     createButton({ label: 'Add row', iconName: 'plus', isDisabled: tableObject.isReadOnly, onClick: actions.addRow }),
     duplicateButton,
     deleteButton,
+    detailsButton,
     createSearchInput(tab, actions.search),
     createColumnsPopover(columns, columnLayout),
     createExportPopover(tab, actions.exportTable),
@@ -29,9 +32,10 @@ export function createTableToolbar({ tab, tableObject, columns, columnLayout, ac
 
   return {
     element,
-    setRowActionsEnabled(isEnabled) {
-      duplicateButton.disabled = !isEnabled;
-      deleteButton.disabled = !isEnabled;
+    setSelectionState({ hasSelection, canEditRow }) {
+      detailsButton.disabled = !hasSelection;
+      duplicateButton.disabled = !(hasSelection && canEditRow);
+      deleteButton.disabled = !(hasSelection && canEditRow);
     },
   };
 }

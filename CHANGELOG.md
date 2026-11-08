@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.1.0
+
+### Added
+- Responsive layout for phones, tablets and desktops (`css/responsive.css`)
+- Drawer sidebar with backdrop on screens under 1000 px
+- Bottom-sheet row details and popovers on phones, with a Details toolbar button
+- Long-press context menus and tap-again-to-edit for touch screens
+- Larger touch targets, 16 px inputs, dynamic viewport height and safe-area padding
+- Icon-only top bar and toolbars that collapse in two steps as the screen narrows
+- Wider sidebar and details panel on large desktops
+
+### Changed
+- Buttons that have an icon and a label now carry the label as a tooltip and accessible name
+- The narrow-screen banner now suggests landscape or a larger screen
+- Selecting a row on a phone no longer covers the grid with the details panel
+
 ## 2.0.0
 
 ### Changed

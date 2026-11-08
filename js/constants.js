@@ -1,4 +1,4 @@
-export const APP_VERSION = '2.0.0';
+export const APP_VERSION = '2.1.0';
 export const DISCORD_PROFILE_URL = 'https://discord.com/users/929998586375180288';
 
 export const SQL_ENGINE_BASE_URL = 'https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/';
@@ -39,6 +39,10 @@ export const DEFAULT_QUERY_ROW_LIMIT = 100;
 export const SEARCH_RESULT_ROW_LIMIT = 500;
 
 export const NARROW_SCREEN_MAX_WIDTH_PX = 767;
+export const COARSE_POINTER_QUERY = '(pointer: coarse)';
+export const LONG_PRESS_DELAY_MS = 500;
+export const LONG_PRESS_MOVE_TOLERANCE_PX = 10;
+export const SUPPRESS_CLICK_AFTER_LONG_PRESS_MS = 400;
 export const SIDEBAR_COLLAPSE_MAX_WIDTH_PX = 1000;
 
 export const STORAGE_KEYS = Object.freeze({

@@ -13,6 +13,7 @@ await runSmokeTest();
 
 async function runSmokeTest() {
   const sampleBytes = await createSampleDatabaseBytesAsync();
+  await checkTouchLayoutAsync(sampleBytes);
   const window = await createAppWindowAsync();
   await openSampleFileAsync(window, sampleBytes);
   await checkTableBrowsingAsync(window);
@@ -46,24 +47,25 @@ async function createSampleDatabaseBytesAsync() {
   return bytes;
 }
 
-async function createAppWindowAsync() {
+async function createAppWindowAsync(activeQueries = []) {
   const virtualConsole = new VirtualConsole();
   virtualConsole.on('jsdomError', (error) => problems.push(`jsdomError: ${error.message}`));
   virtualConsole.on('error', (message) => problems.push(`console.error: ${message}`));
   const rawHtml = await readFile('index.html', 'utf8');
   const html = rawHtml.replace(/<link[^>]*>/g, '').replace(/<script[^>]*><\/script>/g, '');
   const dom = new JSDOM(html, { runScripts: 'outside-only', pretendToBeVisual: true, url: 'http://localhost/', virtualConsole });
-  installBrowserStubs(dom.window);
+  installBrowserStubs(dom.window, activeQueries);
   const bundle = await build({ entryPoints: ['js/main.js'], bundle: true, format: 'iife', write: false });
   dom.window.eval(bundle.outputFiles[0].text);
   await settleAsync();
   return dom.window;
 }
 
-function installBrowserStubs(window) {
+function installBrowserStubs(window, activeQueries) {
   window.initSqlJs = initSqlJs;
   window.indexedDB = globalThis.indexedDB;
-  window.matchMedia = (query) => ({ matches: false, media: query, addEventListener() {}, removeEventListener() {} });
+  const matches = (query) => activeQueries.some((activeQuery) => query.includes(activeQuery));
+  window.matchMedia = (query) => ({ matches: matches(query), media: query, addEventListener() {}, removeEventListener() {} });
   window.HTMLDialogElement.prototype.showModal = function showModal() { this.setAttribute('open', ''); };
   window.HTMLDialogElement.prototype.close = function close() { this.removeAttribute('open'); this.dispatchEvent(new window.Event('close')); };
   window.URL.createObjectURL = () => 'blob:stub';
@@ -255,4 +257,60 @@ async function checkObjectActionsAsync(window) {
   doc.querySelector('#themeButton').click();
   assert.ok(['dark', 'light'].includes(doc.documentElement.dataset.theme), 'theme toggles');
   assert.equal(doc.querySelector('#signature a').href, 'https://discord.com/users/929998586375180288', 'footer links to Discord');
+}
+
+async function checkTouchLayoutAsync(sampleBytes) {
+  const window = await createAppWindowAsync(['max-width:1000px', 'max-width:767px', 'pointer: coarse']);
+  const doc = window.document;
+  assert.equal(doc.querySelector('#narrowWarning').hidden, false, 'narrow warning shows on a phone');
+  assert.ok(doc.querySelector('#appLayout').classList.contains('collapsed'), 'sidebar starts as a closed drawer');
+  await openSampleFileAsync(window, sampleBytes);
+  assert.ok(doc.querySelector('#appLayout').classList.contains('collapsed'), 'drawer stays closed after opening a file');
+
+  doc.querySelector('#sidebarToggle').click();
+  assert.ok(!doc.querySelector('#appLayout').classList.contains('collapsed'), 'toggle opens the drawer');
+  doc.querySelector('#sidebarBackdrop').click();
+  assert.ok(doc.querySelector('#appLayout').classList.contains('collapsed'), 'backdrop closes the drawer');
+  doc.querySelector('#sidebarToggle').click();
+  doc.querySelectorAll('.sidebar-item')[1].click();
+  await settleAsync();
+  assert.ok(doc.querySelector('#appLayout').classList.contains('collapsed'), 'choosing a table closes the drawer');
+
+  const detailsButton = [...doc.querySelectorAll('.panel-column > .toolbar button')].find((button) => button.title === 'Details');
+  assert.ok(detailsButton && detailsButton.disabled, 'Details button waits for a selection');
+  const priceCell = doc.querySelector('.data-grid tbody tr td[data-column-index="3"]');
+  priceCell.click();
+  assert.ok(doc.querySelector('.row-details').hidden, 'a first tap selects without covering the grid');
+  assert.equal(detailsButton.disabled, false, 'selection enables Details');
+  detailsButton.click();
+  assert.equal(doc.querySelector('.row-details').hidden, false, 'Details opens the sheet');
+  assert.ok(doc.querySelector('.panel-column > .toolbar .button-label'), 'toolbar labels exist so CSS can hide them');
+  priceCell.click();
+  assert.ok(priceCell.querySelector('input'), 'a second tap on the same cell starts editing');
+  priceCell.querySelector('input').dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+
+  await checkLongPressAsync(window, doc.querySelector('.data-grid tbody tr td[data-column-index="1"]'));
+}
+
+async function checkLongPressAsync(window, cell) {
+  const doc = window.document;
+  let menuRequests = 0;
+  cell.addEventListener('contextmenu', () => { menuRequests += 1; });
+  const touchStart = new window.Event('touchstart', { bubbles: true });
+  Object.defineProperty(touchStart, 'touches', { value: [{ clientX: 30, clientY: 30 }] });
+  cell.dispatchEvent(touchStart);
+  await settleAsync(650);
+  assert.equal(menuRequests, 1, 'a long press opens one context menu');
+  assert.ok(doc.querySelector('.context-menu'), 'the menu is visible after a long press');
+  window.document.body.dispatchEvent(new window.Event('pointerdown', { bubbles: true }));
+  assert.equal(doc.querySelector('.context-menu'), null, 'tapping elsewhere closes the menu');
+
+  menuRequests = 0;
+  const nativeStart = new window.Event('touchstart', { bubbles: true });
+  Object.defineProperty(nativeStart, 'touches', { value: [{ clientX: 30, clientY: 30 }] });
+  cell.dispatchEvent(nativeStart);
+  cell.dispatchEvent(new window.MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: 30, clientY: 30 }));
+  await settleAsync(650);
+  assert.equal(menuRequests, 1, 'browsers that send their own contextmenu do not get a second one');
+  window.document.body.dispatchEvent(new window.Event('pointerdown', { bubbles: true }));
 }
