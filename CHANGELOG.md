@@ -2,6 +2,14 @@
 
 ---
 
+## [ v0.0.3 ]
+
+**⬩ whats new**
+
+- add user actions: files, autosave, editing, import and export
+
+---
+
 ## [ v0.0.2 ]
 
 **⬩ whats new**
